@@ -147,8 +147,19 @@
     const maxTextW = width - pad * 2;
     const topLines = getWrappedLines(ctx, textTop.value, maxTextW);
     const bottomLines = getWrappedLines(ctx, textBottom.value, maxTextW);
-    const lineHeight = fontSize * 1.15;
     const cx = width / 2;
+
+    const baseLineHeight = fontSize * 1.15;
+    const availH = height - pad * 2;
+    const nTop = topLines.length;
+    const nBot = bottomLines.length;
+    let lineHeight = baseLineHeight;
+    if (nTop > 0 && nBot > 0) {
+      const needH = nTop * baseLineHeight + nBot * baseLineHeight;
+      if (needH > availH) {
+        lineHeight = availH / (nTop + nBot);
+      }
+    }
 
     if (topLines.length) {
       drawOutlinedLinesDown(topLines, cx, pad, lineHeight, TOP_TEXT_FILL);
