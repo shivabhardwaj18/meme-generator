@@ -1,0 +1,23 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+.env
+.env.*
+
+# Editor / IDE (optional: remove lines if you want these tracked)
+*.swp
+*.swo
+*~
+
+# Logs / local tooling
+*.log
+npm-debug.log*

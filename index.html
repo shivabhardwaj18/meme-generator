@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capsule — Meme maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">Capsule</span>
+        <span class="brand__tag">runs in your browser only</span>
+      </div>
+      <p class="topbar__blurb">Template → type → size → export. No accounts, no cloud.</p>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside class="drawer" aria-label="Editor controls">
+      <section class="sheet">
+        <h2 class="sheet__title"><span class="sheet__num">1</span> Image</h2>
+        <p class="sheet__note">Use <code class="code">assets/templates.json</code> to list built-in frames.</p>
+        <div class="dropzone">
+          <label for="image-input" class="dropzone__label">Upload</label>
+          <div class="dropzone__slot">
+            <input id="image-input" type="file" accept="image/*" class="dropzone__input" />
+          </div>
+        </div>
+        <div class="asset-picker" id="asset-picker" hidden>
+          <p class="dropzone__label">Presets</p>
+          <p class="asset-picker__hint">Thumbnails load from the <code class="code">assets</code> folder.</p>
+          <div class="template-grid" id="template-grid" role="list" aria-label="Preset templates"></div>
+        </div>
+      </section>
+
+      <section class="sheet">
+        <h2 class="sheet__title"><span class="sheet__num">2</span> Text</h2>
+        <div class="pair">
+          <div class="field field-top-text">
+            <label for="text-top">Top</label>
+            <textarea id="text-top" class="input-top-text" rows="2" placeholder="Upper caption (exports gold)"></textarea>
+          </div>
+          <div class="field">
+            <label for="text-bottom">Bottom</label>
+            <textarea id="text-bottom" class="input-bottom-text" rows="2" placeholder="Lower caption (exports white)"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet">
+        <h2 class="sheet__title"><span class="sheet__num">3</span> Size</h2>
+        <div class="field field-size">
+          <div class="field-size__row">
+            <label for="font-size">Caption size</label>
+            <span class="field-size__value" aria-live="polite"><span id="font-size-value">48</span><span class="field-size__unit">px</span></span>
+          </div>
+          <input id="font-size" type="range" min="16" max="120" value="48" />
+          <div class="field-size__ticks" aria-hidden="true">
+            <span>16</span><span>68</span><span>120</span>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" id="download-btn" class="btn-export" disabled>
+        <span class="btn-export__main">Save PNG</span>
+        <span class="btn-export__sub">Download meme.png</span>
+      </button>
+    </aside>
+
+    <main class="poster" aria-label="Preview">
+      <div class="poster__label">
+        <span>Output</span>
+        <span class="poster__rule"></span>
+      </div>
+      <div class="poster__frame">
+        <canvas id="meme-canvas" width="800" height="600"></canvas>
+        <p id="canvas-hint" class="canvas-hint">Add an image to preview your meme</p>
+      </div>
+      <p class="poster__fineprint">Canvas caps at 800px wide for editing; saved file matches what you see.</p>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
